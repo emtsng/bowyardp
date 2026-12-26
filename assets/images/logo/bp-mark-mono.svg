@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="currentColor">
+  <!-- Bowyard Partners icon (target + arrow), single colour, for watermark use -->
+  <defs>
+    <mask id="cut">
+      <rect width="500" height="500" fill="#fff"/>
+      <line x1="250" y1="250" x2="470" y2="30" stroke="#000" stroke-width="104"/>
+      <polygon points="290,62 382,-22 428,82 530,98 444,212 320,196" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <circle cx="250" cy="250" r="219" fill="none" stroke="currentColor" stroke-width="62"/>
+    <circle cx="250" cy="250" r="128" fill="none" stroke="currentColor" stroke-width="46"/>
+  </g>
+  <circle cx="250" cy="252" r="42"/>
+  <line x1="250" y1="252" x2="350" y2="152" stroke="currentColor" stroke-width="30"/>
+  <polygon points="318,78 382,15 405,95 488,112 425,182 345,165"/>
+</svg>

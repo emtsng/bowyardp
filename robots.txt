@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /portal/
+
+Sitemap: https://bowyardpartners.com/sitemap.xml

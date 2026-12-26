@@ -37,6 +37,22 @@
  *     match /mail/{id} {
  *       allow create: if request.auth.uid != null;
  *     }
+ *     // Public newsletter sign-up (footer of every page, assets/js/newsletter.js).
+ *     // Anyone may create one record keyed by their email; only staff may read or remove.
+ *     match /newsletter_subscribers/{email} {
+ *       allow create: if request.resource.data.keys().hasOnly(['firstName','lastName','email','consent','source','createdAt','status'])
+ *         && request.resource.data.firstName is string && request.resource.data.firstName.size() > 0 && request.resource.data.firstName.size() <= 60
+ *         && request.resource.data.lastName is string && request.resource.data.lastName.size() > 0 && request.resource.data.lastName.size() <= 60
+ *         && request.resource.data.email is string
+ *         && request.resource.data.email == email
+ *         && request.resource.data.email.size() <= 254
+ *         && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+ *         && request.resource.data.consent == true
+ *         && request.resource.data.status == 'subscribed'
+ *         && request.resource.data.source is string && request.resource.data.source.size() <= 100
+ *         && request.resource.data.createdAt is timestamp;
+ *       allow read, update, delete: if request.auth != null && isStaff();
+ *     }
  *     match /matters/{matterId}/tasks/{id} {
  *       allow read, write: if isStaff();
  *     }
