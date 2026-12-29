@@ -2272,3 +2272,13 @@ h2.h-caps { text-transform: uppercase; letter-spacing: .06em; line-height: 1.1; 
 .bp-bio-li-head span { font-size: 12px; letter-spacing: .04em; color: #6b7280; white-space: nowrap; }
 .bp-bio-main .bp-bio-list p, .bp-bio-main .bp-bio-list p:first-child { font-size: 15px; line-height: 1.65; color: var(--grey-dark); margin: 6px 0 0; }
 @media (max-width: 600px) { .bp-bio-li-head span { white-space: normal; } }
+
+/* ---------- Whole-card links (stretched link) ---------- */
+.bp-person, .bp-person-cta { position: relative; }
+.bp-pcard .link-arrow::before,
+.bp-person .bp-person-link::before,
+.bp-person-cta .link-arrow::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+.bp-pcard, .bp-person, .bp-person-cta { cursor: pointer; }
+.bp-pcard:has(.link-arrow:focus-visible),
+.bp-person:has(.bp-person-link:focus-visible),
+.bp-person-cta:has(.link-arrow:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
