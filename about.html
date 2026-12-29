@@ -19,9 +19,9 @@
     <a href="index.html" class="bp-nav-logo"><img src="assets/images/logo/bplogowhite.png" alt="Bowyard Partners"></a>
     <ul class="bp-nav-links">
       <li class="bp-nav-item">
-        <a href="about.html" class="bp-nav-link">About Us <span class="ch">▾</span></a>
+        <a href="about.html" class="bp-nav-link is-current">About Us <span class="ch">▾</span></a>
         <div class="bp-subnav">
-          <a href="about.html">Our Firm</a>
+          <a href="about.html" aria-current="page">Our Firm</a>
           <a href="experience.html">Our Work</a>
           <a href="approach.html">How We Work</a>
           <a href="history.html">Our History</a>
@@ -66,7 +66,7 @@
   <a href="index.html" class="m-link">Home</a>
   <button class="m-toggle" onclick="toggleSub(this)">About Us</button>
   <div class="m-sub">
-    <a href="about.html">Our Firm</a>
+    <a href="about.html" aria-current="page">Our Firm</a>
     <a href="experience.html">Our Work</a>
     <a href="approach.html">How We Work</a>
     <a href="history.html">Our History</a>
@@ -110,26 +110,49 @@
     <figure class="bp-hero-slide" data-caption="Abuja, home of the firm"><img data-src="assets/video/abujalandscape.jpg" alt="" style="object-position:center 55%"><video class="bp-slide-vid" muted loop playsinline preload="none" data-src="assets/video/abujalandscape.mp4" style="object-position:center 55%"></video></figure>
     <div class="bp-hero-scrim"></div>
   </div>
-  <div class="bp-container bp-phero-grid">
+  <div class="bp-container bp-phero-grid no-facts">
     <div class="bp-phero-main">
 <!--hero-main-->
     <nav class="bp-breadcrumb"><a href="index.html">Home</a><span>/</span><span style="color:rgba(255,255,255,.7);">Our Firm</span></nav>
-    <div class="kicker">About Bowyard Partners</div>
     <h1>A full-service law firm for business, disputes and complexity.</h1>
-    <p class="pg-sub">Strategic counsel for complex, high-value mandates in energy, maritime, infrastructure and finance.</p>
+    <p class="pg-sub">Founded in Abuja in 2021, we advise businesses, investors and public bodies across the full commercial lifecycle.</p>
 <!--/hero-main-->
     </div>
-    <aside class="bp-phero-facts" aria-label="At a glance">
-      <div class="bp-fact-stats"><div><span class="bp-fact-n">2021</span><span class="bp-fact-sl">Founded</span></div><div><span class="bp-fact-n">100+</span><span class="bp-fact-sl">Client Mandates</span></div><div><span class="bp-fact-n">7</span><span class="bp-fact-sl">Practice Groups</span></div><div><span class="bp-fact-n">8</span><span class="bp-fact-sl">Sectors</span></div></div>
-    </aside>
   </div>
   <div class="bp-container bp-hero-ctrl-wrap"><div class="bp-hero-ctrl">
       <div class="bp-hero-dots"><button type="button" class="bp-hero-dot" aria-label="Show slide 1 of 4"><i></i></button><button type="button" class="bp-hero-dot" aria-label="Show slide 2 of 4"><i></i></button><button type="button" class="bp-hero-dot" aria-label="Show slide 3 of 4"><i></i></button><button type="button" class="bp-hero-dot" aria-label="Show slide 4 of 4"><i></i></button></div>
-      <div class="bp-hero-caption" aria-live="off">Africa Energy Forum 2025, Cape Town</div>
+      <span class="bp-hero-ctrl-gap"></span>
       <button type="button" class="bp-hero-toggle" aria-label="Pause background" aria-pressed="false"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></button>
     </div></div>
 </section>
 <script src="assets/js/hero-media.js" defer></script>
+
+<section class="bp-explore" aria-label="Inside the firm">
+  <div class="bp-container">
+    <div class="bp-explore-head">
+      <div class="kicker">Inside the Firm</div>
+      <div class="bp-explore-stats"><div><strong>2021</strong><span>Founded</span></div><div><strong>100+</strong><span>Client mandates</span></div><div><strong>7</strong><span>Practice groups</span></div><div><strong>8</strong><span>Sectors</span></div></div>
+    </div>
+    <div class="bp-explore-grid">
+      <a href="history.html" class="bp-explore-card">
+        <span class="bp-explore-img"><img src="assets/video/abujalandscape.jpg" alt="" loading="lazy" style="object-position:center 55%"></span>
+        <span class="bp-explore-body"><span class="bp-explore-n">01</span><strong>Our History</strong><em>From our founding in 2021 to the firm we are today.</em><i class="bp-explore-arrow" aria-hidden="true">&rarr;</i></span>
+      </a>
+      <a href="experience.html" class="bp-explore-card">
+        <span class="bp-explore-img"><img src="assets/video/lagosslandsc.jpg" alt="" loading="lazy" style="object-position:center 50%"></span>
+        <span class="bp-explore-body"><span class="bp-explore-n">02</span><strong>Our Work</strong><em>Representative transactions and disputes.</em><i class="bp-explore-arrow" aria-hidden="true">&rarr;</i></span>
+      </a>
+      <a href="approach.html" class="bp-explore-card">
+        <span class="bp-explore-img"><img src="assets/video/nigerialandscape.jpg" alt="" loading="lazy" style="object-position:center 50%"></span>
+        <span class="bp-explore-body"><span class="bp-explore-n">03</span><strong>How We Work</strong><em>Our process, independence and how we charge.</em><i class="bp-explore-arrow" aria-hidden="true">&rarr;</i></span>
+      </a>
+      <a href="responsible-business.html" class="bp-explore-card">
+        <span class="bp-explore-img"><img src="assets/video/laglanscape2.jpg" alt="" loading="lazy" style="object-position:center 50%"></span>
+        <span class="bp-explore-body"><span class="bp-explore-n">04</span><strong>Responsible Business</strong><em>Pro bono, people and the communities we serve.</em><i class="bp-explore-arrow" aria-hidden="true">&rarr;</i></span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="section">
   <div class="bp-container">
@@ -199,11 +222,7 @@
 <section class="section-sm offwhite">
   <div class="bp-container">
     <div class="bp-related-grid">
-      <a href="experience.html"><div class="bp-related-k">Credentials</div><div class="bp-related-t">Our Work</div><div class="bp-related-d">Representative transactions and disputes.</div></a>
-      <a href="approach.html"><div class="bp-related-k">Approach</div><div class="bp-related-t">How We Work</div><div class="bp-related-d">Our process, memberships and how we charge.</div></a>
       <a href="team.html"><div class="bp-related-k">Our People</div><div class="bp-related-t">The Team</div><div class="bp-related-d">Solicitors, advocates and arbitrators.</div></a>
-      <a href="history.html"><div class="bp-related-k">Our Journey</div><div class="bp-related-t">Our History</div><div class="bp-related-d">From our founding in 2021 to today.</div></a>
-      <a href="responsible-business.html"><div class="bp-related-k">Our Standards</div><div class="bp-related-t">Responsible Practice</div><div class="bp-related-d">Integrity, sustainability, community and people.</div></a>
       <a href="service.html"><div class="bp-related-k">Expertise</div><div class="bp-related-t">Practices &amp; Sectors</div><div class="bp-related-d">Seven practice groups across eight sectors.</div></a>
     </div>
   </div>

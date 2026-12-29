@@ -11,12 +11,14 @@
   var slides = [].slice.call(hero.querySelectorAll('.bp-hero-slide'));
   var dots = [].slice.call(hero.querySelectorAll('.bp-hero-dot'));
   var caption = hero.querySelector('.bp-hero-caption');
+  var copies = [].slice.call(hero.querySelectorAll('.bp-hero-copy'));
   var toggle = hero.querySelector('.bp-hero-toggle');
   var video = hero.querySelector('.bp-hero-video');
   var index = 0, timer = null, playing = !reduce;
   var conn = navigator.connection || {};
   // slide videos: desktop only, never with reduced motion or data saver (the poster photo shows instead)
-  var allowVideo = !reduce && !(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) && !window.matchMedia('(max-width: 900px)').matches;
+  var allowVideo = !reduce && !(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) ;
+  var smallScreen = window.matchMedia('(max-width: 900px)').matches;
 
   function load(slide) {
     var img = slide && slide.querySelector('img[data-src]');
@@ -25,7 +27,7 @@
     if (vid && allowVideo) {
       vid.addEventListener('playing', function () { vid.classList.add('is-playing'); });
       vid.addEventListener('error', function () { vid.remove(); });
-      vid.preload = 'auto'; vid.src = vid.getAttribute('data-src'); vid.removeAttribute('data-src');
+      vid.preload = 'auto'; var vs = vid.getAttribute('data-src'); vid.src = smallScreen ? vs.replace(/\.mp4$/, '-m.mp4') : vs; vid.removeAttribute('data-src');
     }
   }
 
@@ -75,6 +77,13 @@
       var bar = d.querySelector('i'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
     });
     if (caption) caption.textContent = slides[index].getAttribute('data-caption') || '';
+    // home: each slide brings its own headline, sentence and call to action
+    copies.forEach(function (c, n) {
+      var on = n === index;
+      c.classList.toggle('is-active', on);
+      if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+      [].forEach.call(c.querySelectorAll('a'), function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+    });
     load(slides[index]);
     load(slides[(index + 1) % slides.length]);
     syncVideos();

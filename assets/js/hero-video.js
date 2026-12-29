@@ -11,7 +11,7 @@
   var small = window.matchMedia('(max-width: 900px)').matches;
   var conn = navigator.connection || {};
   var saveData = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
-  if (reduced || small || saveData) return;
+  if (reduced || saveData) return;
 
   Array.prototype.forEach.call(videos, function (video) {
     var box = video.closest('section');
@@ -23,7 +23,7 @@
     function start() {
       video.addEventListener('playing', function () { box.classList.add('is-video'); }, { once: true });
       video.addEventListener('error', function () { video.remove(); if (toggle) toggle.remove(); });
-      video.src = video.getAttribute('data-src');
+      var vsrc = video.getAttribute('data-src'); video.src = small ? vsrc.replace(/\.mp4$/, '-m.mp4') : vsrc;
       play();
     }
 
